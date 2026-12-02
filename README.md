@@ -6,11 +6,11 @@ Determine the allowable **k** ⋅ **p** models associated with a given small irr
 
 ## Installation
 
-KdotP.jl is not currently registered in the general registry but can be installed directly from the REPL:
+KdotP.jl is registered in the general registry and can be installed directly from the REPL:
 
 ```jl
 julia> import Pkg
-julia> Pkg.add(url="https://github.com/thchr/KdotP.jl")
+julia> Pkg.add("KdotP")
 ```
 
 To get access to relevant irrep data, KdotP.jl is intended to be used in combination with [Crystalline.jl](https://github.com/thchr/Crystalline.jl), which can be added via:
