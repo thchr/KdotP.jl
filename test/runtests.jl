@@ -30,6 +30,19 @@ end
     H = kdotp(lgir)[1]
     k = [.1,.2,-.3]
     @test (.9H(k, 1) - .7H(k,2)) ≈ H(k, [.9,-.7])
+
+    # in place: into a supplied buffer, overwriting its contents
+    Hwork = Hermitian(ones(ComplexF64, irdim(H), irdim(H)))
+    @test H(k, [.9,-.7], Hwork) === Hwork
+    @test Hwork ≈ H(k, [.9,-.7])
+
+    # a full expansion: the sum of its terms; without allocating, given a buffer
+    Hs = kdotp(lgir; degree=2)
+    qss = [rand(length(H.cs)) for H in Hs]
+    @test Hs(k, qss) ≈ sum(H(k, qs) for (H, qs) in zip(Hs, qss))
+    evaluate!(Hwork, Hs, k, qss) = Hs(k, qss, Hwork)
+    evaluate!(Hwork, Hs, k, qss)
+    @test (@allocated evaluate!(Hwork, Hs, k, qss)) == 0
 end
 
 # ---------------------------------------------------------------------------------------- #

@@ -207,8 +207,7 @@ function chern(
     kws...
 )
     length(Hs) == length(qss) || error("Hs and qss have dissimilar lengths")
-    N = irdim(Hs)
-    # build a function H(k) that evaluates the Hamiltonian at a given k-point
-    H(k) = sum(((H, qs),) -> H(k, qs), zip(Hs, qss); init = Hermitian(zeros(ComplexF64, N, N)))
-    return chern(H, bands; kws...)
+    # one workspace for every evaluation: `chern` keeps only copies of the eigenvectors
+    Hwork = _init_zero(first(Hs))
+    return chern(k -> Hs(k, qss, Hwork), bands; kws...)
 end
